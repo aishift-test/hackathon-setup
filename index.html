@@ -63,6 +63,7 @@
   .promptbox { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--bg); border:2px solid var(--brand); border-radius:12px; padding:12px 14px; margin:12px 0; }
   .promptbox code { flex:1 1 260px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1rem; word-break:break-word; }
   .need li { margin:6px 0; }
+  .shot { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; margin:10px 0; }
 </style>
 </head>
 <body>
@@ -83,7 +84,7 @@
   </div>
 
   <ol class="progress" id="progress" aria-label="Your progress">
-    <li data-i="1">1. GitHub</li><li data-i="2">2. Project</li><li data-i="3">3. Invite</li><li data-i="4">4. Open</li><li data-i="5">5. Check</li><li data-i="6">6. Test</li>
+    <li data-i="1">1. GitHub</li><li data-i="2">2. Project</li><li data-i="3">3. Invite</li><li data-i="4">4. Open</li><li data-i="5">5. Wait</li><li data-i="6">6. Check</li><li data-i="7">7. Last step</li>
   </ol>
 
   <section class="step" id="s1">
@@ -143,23 +144,35 @@
   </section>
 
   <section class="step" id="s4">
-    <h2><span class="num">4</span><span>Open your project <span class="time">2 to 10 minutes the first time</span></span></h2>
+    <h2><span class="num">4</span><span>Open your project <span class="time">1 minute</span></span></h2>
     <ol class="small">
       <li>After you accept, GitHub shows your project page. Its name looks like <b>it2-s001</b>. Click the green <b>Code</b> button.</li>
-      <li>Click <b>Codespaces</b>, then <b>Create codespace on main</b>.</li>
-      <li>Now wait. You see a dark page with text. This is normal. Do not close the page. Do not press refresh.</li>
-      <li>If a box asks "Do you trust the authors of the files in this folder?", click <b>Trust Folder &amp; Continue</b>.</li>
+      <li>Click <b>Codespaces</b>, then the green <b>Create codespace on main</b> button.</li>
     </ol>
-    <div class="btnrow"><button class="btn second" type="button" data-go="5">The page is open. Next</button></div>
+    <img class="shot" src="img/create-codespace.jpg" alt="The Code menu on GitHub, with the Codespaces tab open and the green Create codespace on main button" width="475" height="340">
+    <div class="btnrow"><button class="btn second" type="button" data-go="5">I clicked it. Next</button></div>
   </section>
 
   <section class="step" id="s5">
-    <h2><span class="num">5</span><span>Check what you see <span class="time">1 minute</span></span></h2>
-    <p>At the bottom of the screen, Claude opens by itself. It can take a minute. You should see a box with an arrow <b>&gt;</b>, and under it a line like this:</p>
+    <h2><span class="num">5</span><span>Wait, then click Trust <span class="time">up to 5 minutes</span></span></h2>
+    <ol class="small">
+      <li>A new tab opens. Your own computer in the browser gets ready. <b>This can take up to 5 minutes.</b> Do not close the tab. Do not press refresh.</li>
+      <li>Then a box asks <b>"Do you trust the authors of the files in this folder?"</b> Click the blue <b>Trust Folder &amp; Continue</b> button.</li>
+    </ol>
+    <img class="shot" src="img/trust-folder.jpg" alt="The box Do you trust the authors of the files in this folder, with the blue Trust Folder and Continue button" width="1200" height="645">
+    <div class="btnrow"><button class="btn second" type="button" data-go="6">I clicked Trust. Next</button></div>
+  </section>
+
+  <section class="step" id="s6">
+    <h2><span class="num">6</span><span>Check what you see <span class="time">up to 5 minutes</span></span></h2>
+    <p>Your computer is open. At the top you see a page called <b>AI Shift Hackathon starter</b>. You do not need it. At the bottom you first see this text:</p>
+    <div class="term">Welcome! This is your own computer in the browser.<br><br>Claude starts by itself. Wait for the box with the arrow &gt;.<br>Then paste your prompt and press Enter.<br><br>Your work is saved online every 5 minutes.<br>Your page will be at: https://aishift-test.github.io/it2-s001/<br>Stuck? Open START-HERE.md on the left.</div>
+    <p>Then Claude opens by itself in the same place. <b>This can take up to 5 minutes.</b> Then you see a box with an arrow <b>&gt;</b>, and under it a line like this:</p>
     <div class="term"><span class="dim">&gt;</span><br>Saving starts in 5 minutes | Your page: https://aishift-test.github.io/it2-s001/</div>
-    <p class="good">You see the box with <b>&gt;</b>? Good. Go to step 6.</p>
+    <p class="tip">A small note may appear at the bottom right, for example <b>"Mathematic is a 501(c)(3) non-profit..."</b>. You do not need it. Click the <b>X</b> on the note to close it.</p>
+    <p class="good">You see the box with <b>&gt;</b>? Good. Go to the last step.</p>
     <details>
-      <summary>I do not see the box with &gt;</summary>
+      <summary>I do not see the box with &gt; after 5 minutes</summary>
       <p>Click in the dark area at the bottom. Type <span class="pre" style="display:inline;padding:2px 6px">claude</span> and press Enter. Wait.</p>
       <p>No dark area at the bottom? Click the menu (three lines at the top left), then <b>Terminal</b>, then <b>New Terminal</b>. Then type <span class="pre" style="display:inline;padding:2px 6px">claude</span> and press Enter.</p>
     </details>
@@ -169,8 +182,8 @@
     </details>
   </section>
 
-  <section class="step" id="s6">
-    <h2><span class="num">6</span><span>Your first test <span class="time">2 minutes</span></span></h2>
+  <section class="step" id="s7">
+    <h2><span class="num">7</span><span>Your last step <span class="time">2 minutes</span></span></h2>
     <ol class="small">
       <li>Click <b>Copy</b> below.</li>
       <li>Go back to your project tab. Click in Claude's box (next to the <b>&gt;</b>).</li>
@@ -212,7 +225,7 @@
   var step = 1;
   try { step = parseInt(localStorage.getItem("hk-internal-step") || "1", 10) || 1; } catch (e) {}
   function render() {
-    for (var n = 1; n <= 6; n++) {
+    for (var n = 1; n <= 7; n++) {
       var li = document.querySelector('#progress li[data-i="' + n + '"]');
       li.className = n < step ? "done" : (n === step ? "on" : "");
       $("s" + n).classList.toggle("donecard", n < step);
