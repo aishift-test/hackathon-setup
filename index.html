@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get ready for the hackathon: setup steps</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#586272; --line:#d8dfe7; --bg:#f4f7fb; --card:#fff; --brand:#1f5eff; --brand-ink:#fff; --ok:#17803d; --okbg:#e8f6ee; --warn:#8a5200; --warnbg:#fff3dc; --bad:#b42318; --badbg:#fdecea; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8edf3; --muted:#a3afbd; --line:#2c3541; --bg:#10151b; --card:#171e26; --brand:#7aa5ff; --brand-ink:#10151b; --ok:#4cc27a; --okbg:#13261b; --warn:#f0b35a; --warnbg:#2a2215; --bad:#ff8a80; --badbg:#2b1715; } }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:19px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:680px; margin:0 auto; padding:20px 16px 90px; }
+  h1 { font-size:2rem; line-height:1.2; margin:6px 0 8px; }
+  h2 { font-size:1.35rem; margin:0 0 8px; }
+  a { color:var(--brand); }
+  .lead { color:var(--muted); margin:0 0 18px; }
+  .team { background:var(--warnbg); color:var(--warn); border-radius:12px; padding:10px 14px; margin:0 0 16px; font-size:.95rem; }
+  .progress { display:flex; gap:8px; margin:0 0 18px; padding:0; list-style:none; }
+  .progress li { flex:1; text-align:center; font-size:.85rem; color:var(--muted); border-top:5px solid var(--line); padding-top:6px; }
+  .progress li.on { color:var(--ink); font-weight:700; border-top-color:var(--brand); }
+  .progress li.done { color:var(--ok); border-top-color:var(--ok); }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 20px 16px; margin:0 0 18px; }
+  .step.locked { opacity:.55; }
+  .step h2 { display:flex; align-items:center; gap:12px; }
+  .num { flex:none; width:38px; height:38px; border-radius:50%; background:var(--brand); color:var(--brand-ink); display:grid; place-items:center; font-weight:800; }
+  .step.donecard .num { background:var(--ok); }
+  .time { display:block; color:var(--muted); font-size:.9rem; font-weight:400; }
+  ol.small { padding-left:22px; margin:10px 0; } ol.small li { margin:8px 0; }
+  .btn { display:inline-block; min-height:52px; padding:12px 22px; border-radius:12px; background:var(--brand); color:var(--brand-ink); font-weight:700; font-size:1.05rem; text-decoration:none; border:0; cursor:pointer; text-align:center; }
+  .btn.second { background:var(--card); color:var(--brand); border:2px solid var(--brand); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity:.5; cursor:not-allowed; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 4px; }
+  .tip, .stop, .good { border-radius:10px; padding:10px 14px; margin:12px 0; font-size:.97rem; }
+  .tip { background:var(--warnbg); color:var(--warn); } .stop { background:var(--badbg); color:var(--bad); } .good { background:var(--okbg); color:var(--ok); }
+  label { display:block; font-weight:700; margin:16px 0 4px; }
+  .hint { color:var(--muted); font-size:.92rem; font-weight:400; margin:0 0 6px; }
+  input[type=text], input[type=email], select { width:100%; min-height:52px; padding:10px 14px; font:inherit; color:var(--ink); background:var(--bg); border:2px solid var(--line); border-radius:12px; }
+  input:focus, select:focus, .btn:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color:var(--bad); }
+  .err { color:var(--bad); font-size:.95rem; margin:4px 0 0; min-height:1.2em; }
+  .check { display:flex; gap:12px; align-items:flex-start; font-weight:400; margin:18px 0 6px; }
+  .check input { width:26px; height:26px; flex:none; margin-top:3px; }
+  .findbox { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:2px 16px 8px; margin:16px 0; }
+  .findbox h3 { font-size:1.1rem; margin:14px 0 6px; }
+  .formbox { border:2px dashed var(--line); border-radius:14px; padding:6px 16px 10px; margin:14px 0; }
+  .formtag { display:inline-block; background:var(--warnbg); color:var(--warn); font-weight:700; border-radius:8px; padding:2px 10px; margin:10px 0 4px; }
+  ul.fields { padding-left:22px; } ul.fields li { margin:8px 0; } ul.fields ul { margin:6px 0; padding-left:20px; font-size:.97rem; color:var(--muted); }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  details { border:1px solid var(--line); border-radius:12px; padding:2px 14px; margin:12px 0; }
+  summary { cursor:pointer; font-weight:700; padding:12px 0; }
+  details a { display:inline-block; padding:10px 0; }
+  .pre { display:block; font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:10px 12px; margin:10px 0; word-break:break-word; }
+  footer { color:var(--muted); font-size:.92rem; margin-top:26px; }
+  [hidden] { display:none !important; }
+  @media print { body { background:#fff; color:#000; } .btn { border:2px solid #000; } }
+</style>
+<style>
+  .found { display:flex; gap:12px; align-items:center; background:var(--okbg); color:var(--ok); border-radius:10px; padding:8px 12px; margin:8px 0 0; }
+  .found img { width:44px; height:44px; border-radius:50%; }
+  .term { font-family:ui-monospace,Menlo,Consolas,monospace; background:#0f1722; color:#e8eef7; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:.9rem; line-height:1.5; word-break:break-word; }
+  .term .dim { color:#9fb0c3; }
+  .promptbox { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--bg); border:2px solid var(--brand); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .promptbox code { flex:1 1 260px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1rem; word-break:break-word; }
+  .need li { margin:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="team" id="teamBanner" hidden><b>Team note.</b> Sign-in is not connected yet: set REGISTER_URL in the team settings at the bottom of this file.</p>
+
+  <h1>Get ready for the hackathon</h1>
+  <p class="lead">Do these steps before the hackathon day. It takes about 30 minutes. You do not need to know anything about coding.</p>
+
+  <div class="step">
+    <h2>You need</h2>
+    <ul class="need">
+      <li><b>A laptop</b> (Windows or Mac) with the Chrome browser, <b>or an iPad with a keyboard attached</b>.</li>
+      <li><b>An iPad without a keyboard does not work. A phone does not work.</b> You must be able to type and press keys like Ctrl or Command.</li>
+      <li>The internet, and an email you can open now.</li>
+    </ul>
+    <p class="tip"><b>Stuck at any step?</b> Send a message in the hackathon WhatsApp group. Say the step number and send a photo or screenshot of your screen. We will help you.</p>
+  </div>
+
+  <ol class="progress" id="progress" aria-label="Your progress">
+    <li data-i="1">1. GitHub</li><li data-i="2">2. Project</li><li data-i="3">3. Invite</li><li data-i="4">4. Open</li><li data-i="5">5. Check</li><li data-i="6">6. Test</li>
+  </ol>
+
+  <section class="step" id="s1">
+    <h2><span class="num">1</span><span>Make a GitHub account <span class="time">about 5 minutes</span></span></h2>
+    <p>GitHub is a free website. Your project will live there.</p>
+    <details>
+      <summary>I already have a GitHub account</summary>
+      <p>Good. Skip to step 2. You need your username: open <a href="https://github.com" target="_blank" rel="noopener">github.com</a>, click your small picture at the top right. Your username is the name at the top of the menu.</p>
+    </details>
+    <div class="btnrow"><a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">Open GitHub sign up</a></div>
+    <p>A new tab opens. Then do this:</p>
+    <ol class="small">
+      <li><b>Email.</b> Type an email you can open right now. GitHub sends you a code.</li>
+      <li><b>Password.</b> Make a long password. Save it somewhere safe. You will need it again.</li>
+      <li><b>Username.</b> Anyone can see it. It does not have to be your real name. Use only letters, numbers and a dash. Example: <span class="pre" style="display:inline;padding:2px 6px">sara-2026</span></li>
+      <li>Solve the small picture puzzle. Click <b>Create account</b>.</li>
+      <li>Find the email from GitHub (look in Spam too). Type the code on the GitHub page.</li>
+      <li>If GitHub asks questions about you, click <b>Skip</b> or <b>Continue for free</b>.</li>
+    </ol>
+    <p class="good">You are done when you see the GitHub home page with your picture or letter at the top right.</p>
+    <div class="btnrow"><button class="btn second" type="button" data-go="2">I have a GitHub account. Next</button></div>
+  </section>
+
+  <section class="step" id="s2">
+    <h2><span class="num">2</span><span>Get your project <span class="time">2 minutes</span></span></h2>
+    <p>Write your name. Then sign in with GitHub. We make your own project at once and invite you to it.</p>
+    <form id="reg" novalidate>
+      <label for="fname">Your full name</label>
+      <input type="text" id="fname" autocomplete="name" required>
+      <p class="err" id="fnameErr"></p>
+      <div class="btnrow"><button class="btn" type="submit" id="signBtn">Sign in with GitHub</button></div>
+    </form>
+    <ol class="small">
+      <li>GitHub opens. If it asks, sign in with the account from step 1.</li>
+      <li>GitHub asks if <b>AI Shift Hackathon</b> may know your username. Click the green <b>Authorize</b> button.</li>
+      <li>Wait up to one minute. Do not close the page. You come back here.</li>
+    </ol>
+    <p class="stop" id="regErr" hidden></p>
+  </section>
+
+  <section class="step" id="s3">
+    <h2><span class="num">3</span><span>Accept your invitation <span class="time">1 minute</span></span></h2>
+    <div id="readyBox" hidden>
+      <p class="good">Your project <b id="repoName"></b> is ready.</p>
+      <div class="btnrow"><a class="btn" id="inviteBtn" href="#" target="_blank" rel="noopener">Open my invitation</a></div>
+    </div>
+    <p id="notYet">Do step 2 first. Then a button to your invitation appears here.</p>
+    <ol class="small">
+      <li>On the GitHub page, click the green <b>Accept invitation</b> button.</li>
+      <li>You also get an email from GitHub that says <b>aishifttraining has invited you to collaborate</b>. You can use the button in the email too.</li>
+    </ol>
+    <p class="tip">The invitation stops working after 7 days. Accept it today.</p>
+    <div class="btnrow"><button class="btn second" type="button" data-go="4">I accepted. Next</button></div>
+  </section>
+
+  <section class="step" id="s4">
+    <h2><span class="num">4</span><span>Open your project <span class="time">2 to 10 minutes the first time</span></span></h2>
+    <ol class="small">
+      <li>After you accept, GitHub shows your project page. Its name looks like <b>it2-s001</b>. Click the green <b>Code</b> button.</li>
+      <li>Click <b>Codespaces</b>, then <b>Create codespace on main</b>.</li>
+      <li>Now wait. You see a dark page with text. This is normal. Do not close the page. Do not press refresh.</li>
+      <li>If a box asks "Do you trust the authors of the files in this folder?", click <b>Trust Folder &amp; Continue</b>.</li>
+    </ol>
+    <div class="btnrow"><button class="btn second" type="button" data-go="5">The page is open. Next</button></div>
+  </section>
+
+  <section class="step" id="s5">
+    <h2><span class="num">5</span><span>Check what you see <span class="time">1 minute</span></span></h2>
+    <p>At the bottom of the screen, Claude opens by itself. It can take a minute. You should see a box with an arrow <b>&gt;</b>, and under it a line like this:</p>
+    <div class="term"><span class="dim">&gt;</span><br>Saving starts in 5 minutes | Your page: https://aishift-test.github.io/it2-s001/</div>
+    <p class="good">You see the box with <b>&gt;</b>? Good. Go to step 6.</p>
+    <details>
+      <summary>I do not see the box with &gt;</summary>
+      <p>Click in the dark area at the bottom. Type <span class="pre" style="display:inline;padding:2px 6px">claude</span> and press Enter. Wait.</p>
+      <p>No dark area at the bottom? Click the menu (three lines at the top left), then <b>Terminal</b>, then <b>New Terminal</b>. Then type <span class="pre" style="display:inline;padding:2px 6px">claude</span> and press Enter.</p>
+    </details>
+    <details>
+      <summary>I see the words SETUP PROBLEM</summary>
+      <p>Take a screenshot and send it in the WhatsApp group. We fix it for you.</p>
+    </details>
+  </section>
+
+  <section class="step" id="s6">
+    <h2><span class="num">6</span><span>Your first test <span class="time">2 minutes</span></span></h2>
+    <ol class="small">
+      <li>Click <b>Copy</b> below.</li>
+      <li>Go back to your project tab. Click in Claude's box (next to the <b>&gt;</b>).</li>
+      <li>Paste: <b>Ctrl + V</b> on Windows. <b>Command + V</b> on a Mac or an iPad. Then press <b>Enter</b>.</li>
+    </ol>
+    <div class="promptbox">
+      <code id="prompt">Make a file called SETUP-OK.md with one line: My setup works. Then save it to GitHub.</code>
+      <button class="btn" type="button" id="copyPrompt">Copy</button>
+    </div>
+    <p class="hint">If Copy does not work, press and hold the words above (or select them with the mouse), then copy them.</p>
+    <p>Claude works for a minute. When it says the file is saved, you are done.</p>
+    <p class="good"><b>You are ready for the hackathon.</b> You can close the tab. Your project waits for you. We can see on our side that your test worked.</p>
+    <p><b>On the hackathon day:</b> open <a href="https://github.com/codespaces" target="_blank" rel="noopener">github.com/codespaces</a> and click your project. If it says "Codespace is stopped", click <b>Restart codespace</b>. Everything is still there.</p>
+  </section>
+
+  <section class="step">
+    <h2>Something went wrong</h2>
+    <ul class="need">
+      <li><b>I lost the invitation, or it says "This invitation has expired".</b> Do step 2 again with the same GitHub account. You keep the same project and get a new invitation.</li>
+      <li><b>I see "404" when I open the invitation.</b> You are signed in to another GitHub account. Sign out, sign in with the account from step 1, then open the invitation again.</li>
+      <li><b>Anything else.</b> Send a screenshot in the WhatsApp group with the step number.</li>
+    </ul>
+  </section>
+
+  <footer>Use Chrome on a laptop, or an iPad with a keyboard attached.</footer>
+</main>
+
+<script>
+(function () {
+  // ===== Team settings =====
+  // The registration Worker (registration/ in the team repo). While empty, the sign-in button stays off.
+  var REGISTER_URL = "";
+  // =========================
+  var $ = function (id) { return document.getElementById(id); };
+  var ready = /^https:\/\/[^\/]+$/.test(REGISTER_URL);
+  if (!ready) { $("teamBanner").hidden = false; $("signBtn").disabled = true; }
+
+  // Progress: remembered in this browser.
+  var step = 1;
+  try { step = parseInt(localStorage.getItem("hk-internal-step") || "1", 10) || 1; } catch (e) {}
+  function render() {
+    for (var n = 1; n <= 6; n++) {
+      var li = document.querySelector('#progress li[data-i="' + n + '"]');
+      li.className = n < step ? "done" : (n === step ? "on" : "");
+      $("s" + n).classList.toggle("donecard", n < step);
+    }
+  }
+  function go(n) { step = Math.max(step, n); try { localStorage.setItem("hk-internal-step", String(step)); } catch (e) {} render(); $("s" + n).scrollIntoView({ behavior: "smooth", block: "start" }); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) { b.addEventListener("click", function () { go(parseInt(b.getAttribute("data-go"), 10)); }); });
+  render();
+
+  $("reg").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("fname").value.replace(/\s+/g, " ").trim();
+    var bad = name.length < 2 || name.length > 80;
+    $("fnameErr").textContent = bad ? "Please write your full name." : "";
+    $("fname").setAttribute("aria-invalid", bad ? "true" : "false");
+    if (bad || !ready) { return; }
+    try { localStorage.setItem("hk-internal-name", name); } catch (e2) {}
+    $("signBtn").disabled = true; $("signBtn").textContent = "Opening GitHub...";
+    location.href = REGISTER_URL + "/login?name=" + encodeURIComponent(name);
+  });
+  try { $("fname").value = localStorage.getItem("hk-internal-name") || ""; } catch (e) {}
+
+  // Coming back from GitHub: #ok=<repo>&org=<org> or #error=<code>.
+  var MESSAGES = {
+    closed: "Sign-up is closed now. Tell us in the WhatsApp group.",
+    name: "Please write your full name, then press the button again.",
+    cancelled: "You did not finish signing in to GitHub. Press the button again and click Authorize.",
+    expired: "That took too long. Press the button again.",
+    github: "GitHub sign-in did not work. Press the button again."
+  };
+  function showReady(repo, org) {
+    $("repoName").textContent = repo;
+    $("inviteBtn").href = "https://github.com/" + org + "/" + repo + "/invitations";
+    $("readyBox").hidden = false; $("notYet").hidden = true;
+  }
+  var h = new URLSearchParams(location.hash.slice(1));
+  var safe = /^[A-Za-z0-9._-]{1,100}$/;
+  if (safe.test(h.get("ok") || "") && safe.test(h.get("org") || "")) {
+    try { localStorage.setItem("hk-internal-project", JSON.stringify({ repo: h.get("ok"), org: h.get("org") })); } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+    step = Math.max(step, 3);
+  } else if (h.get("error")) {
+    var code = h.get("error");
+    $("regErr").textContent = MESSAGES[code] || ("Something went wrong on our side. Send a screenshot of this in the WhatsApp group. (Code: " + code.replace(/[^a-z_]/g, "") + ")");
+    $("regErr").hidden = false;
+    history.replaceState(null, "", location.pathname);
+    step = Math.max(step, 2);
+  }
+  try { localStorage.setItem("hk-internal-step", String(step)); } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem("hk-internal-project") || "null"); if (saved) { showReady(saved.repo, saved.org); } } catch (e) {}
+  render();
+  if (!$("readyBox").hidden && step === 3) { $("s3").scrollIntoView({ block: "start" }); }
+  if (!$("regErr").hidden) { $("s2").scrollIntoView({ block: "start" }); }
+
+  // Copy the test prompt.
+  function fallbackCopy(text) {
+    var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.top = "0"; t.style.opacity = "0";
+    document.body.appendChild(t); t.focus(); t.select(); try { t.setSelectionRange(0, 99999); } catch (e) {}
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); return ok;
+  }
+  $("copyPrompt").addEventListener("click", function () {
+    var b = this, text = $("prompt").textContent.trim();
+    function done(ok) { b.textContent = ok ? "Copied" : "Copy did not work"; setTimeout(function () { b.textContent = "Copy"; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); }); }
+    else { done(fallbackCopy(text)); }
+  });
+})();
+</script>
+</body>
+</html>
