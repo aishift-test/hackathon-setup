@@ -114,6 +114,8 @@
       <label for="fname">Your full name</label>
       <input type="text" id="fname" autocomplete="name" required>
       <p class="err" id="fnameErr"></p>
+      <div id="codeBox"><label for="jcode">Join code <span class="hint">It is in the link we sent in the WhatsApp group.</span></label>
+      <input type="text" id="jcode" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="btnrow"><button class="btn" type="submit" id="signBtn">Sign in with GitHub</button></div>
     </form>
     <ol class="small">
@@ -122,6 +124,7 @@
       <li>Wait up to one minute. Do not close the page. You come back here.</li>
     </ol>
     <p class="stop" id="regErr" hidden></p>
+    <p class="hint">Not you, or a shared computer? <a href="#" id="startOver">Start again</a>.</p>
   </section>
 
   <section class="step" id="s3">
@@ -228,9 +231,20 @@
     if (bad || !ready) { return; }
     try { localStorage.setItem("hk-internal-name", name); } catch (e2) {}
     $("signBtn").disabled = true; $("signBtn").textContent = "Opening GitHub...";
-    location.href = REGISTER_URL + "/login?name=" + encodeURIComponent(name);
+    var code = $("jcode").value.trim();
+    try { localStorage.setItem("hk-internal-code", code); } catch (e3) {}
+    location.href = REGISTER_URL + "/login?name=" + encodeURIComponent(name) + "&code=" + encodeURIComponent(code);
   });
   try { $("fname").value = localStorage.getItem("hk-internal-name") || ""; } catch (e) {}
+  // The join code comes in the link (?code=...). Then the box is hidden.
+  var linkCode = new URLSearchParams(location.search).get("code");
+  try { $("jcode").value = linkCode || localStorage.getItem("hk-internal-code") || ""; } catch (e) { $("jcode").value = linkCode || ""; }
+  if ($("jcode").value) { $("codeBox").hidden = true; }
+  $("startOver").addEventListener("click", function (e) {
+    e.preventDefault();
+    try { ["hk-internal-name", "hk-internal-project", "hk-internal-step"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e2) {}
+    location.reload();
+  });
 
   // Coming back from GitHub: #ok=<repo>&org=<org> or #error=<code>.
   var MESSAGES = {
@@ -238,7 +252,11 @@
     name: "Please write your full name, then press the button again.",
     cancelled: "You did not finish signing in to GitHub. Press the button again and click Authorize.",
     expired: "That took too long. Press the button again.",
-    github: "GitHub sign-in did not work. Press the button again."
+    github: "GitHub sign-in did not work. Press the button again.",
+    code: "The join code is not right. Open the link from the WhatsApp group again.",
+    busy: "We are still making your project. Wait one minute, then press the button again.",
+    repo_slow: "GitHub is slow right now. Wait one minute, then press the button again.",
+    full: "All places are taken. Tell us in the WhatsApp group."
   };
   function showReady(repo, org) {
     $("repoName").textContent = repo;
@@ -249,13 +267,13 @@
   var safe = /^[A-Za-z0-9._-]{1,100}$/;
   if (safe.test(h.get("ok") || "") && safe.test(h.get("org") || "")) {
     try { localStorage.setItem("hk-internal-project", JSON.stringify({ repo: h.get("ok"), org: h.get("org") })); } catch (e) {}
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", location.pathname + location.search);
     step = Math.max(step, 3);
   } else if (h.get("error")) {
     var code = h.get("error");
     $("regErr").textContent = MESSAGES[code] || ("Something went wrong on our side. Send a screenshot of this in the WhatsApp group. (Code: " + code.replace(/[^a-z_]/g, "") + ")");
     $("regErr").hidden = false;
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", location.pathname + location.search);
     step = Math.max(step, 2);
   }
   try { localStorage.setItem("hk-internal-step", String(step)); } catch (e) {}
