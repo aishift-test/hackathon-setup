@@ -80,7 +80,7 @@
       <li><b>An iPad without a keyboard does not work. A phone does not work.</b> You must be able to type and press keys like Ctrl or Command.</li>
       <li>The internet, and an email you can open now.</li>
     </ul>
-    <p class="tip"><b>Stuck at any step?</b> Send a message in the hackathon WhatsApp group. Say the step number and send a photo or screenshot of your screen. We will help you.</p>
+    <p class="tip"><b>Stuck at any step?</b> <span id="askAssistant1span"><a id="askAssistant1" href="#" target="_blank" rel="noopener">Ask the Assistant</a> first - send it a screenshot and it tells you what to do. Still stuck? </span>Send a message in the hackathon WhatsApp group with the step number and a screenshot. We will help you.</p>
   </div>
 
   <ol class="progress" id="progress" aria-label="Your progress">
@@ -132,7 +132,10 @@
     <h2><span class="num">3</span><span>Accept your invitation <span class="time">1 minute</span></span></h2>
     <div id="readyBox" hidden>
       <p class="good">Your project <b id="repoName"></b> is ready.</p>
-      <div class="btnrow"><a class="btn" id="inviteBtn" href="#" target="_blank" rel="noopener">Open my invitation</a></div>
+      <div class="btnrow">
+        <a class="btn" id="inviteBtn" href="#" target="_blank" rel="noopener">Open my invitation</a>
+        <a class="btn second" id="askAssistant2" href="#" target="_blank" rel="noopener">Ask the Assistant</a>
+      </div>
     </div>
     <p id="notYet">Do step 2 first. Then a button to your invitation appears here.</p>
     <ol class="small">
@@ -235,7 +238,7 @@
     <ul class="need">
       <li><b>I lost the invitation, or it says "This invitation has expired".</b> Do step 2 again with the same GitHub account. You keep the same project and get a new invitation.</li>
       <li><b>I see "404" when I open the invitation.</b> You are signed in to another GitHub account. Sign out, sign in with the account from step 1, then open the invitation again.</li>
-      <li><b>Anything else.</b> Send a screenshot in the WhatsApp group with the step number.</li>
+      <li><b>Anything else.</b> <span id="askAssistant3span"><a id="askAssistant3" href="#" target="_blank" rel="noopener">Ask the Assistant</a> first with a screenshot, or </span>send one in the WhatsApp group with the step number.</li>
     </ul>
   </section>
 
@@ -247,10 +250,31 @@
   // ===== Team settings =====
   // The registration Worker (registration/ in the team repo). While empty, the sign-in button stays off.
   var REGISTER_URL = "https://hackathon-registration.damp-resonance-c345.workers.dev";
+  // The Assistant Worker (assistant/ in the team repo). While empty, "Ask the Assistant" links are hidden.
+  var ASSISTANT_URL = "https://hackathon-assistant.damp-resonance-c345.workers.dev";
   // =========================
   var $ = function (id) { return document.getElementById(id); };
   var ready = /^https:\/\/[^\/]+$/.test(REGISTER_URL);
   if (!ready) { $("teamBanner").hidden = false; $("signBtn").disabled = true; }
+  var assistantReady = /^https:\/\/[^\/]+$/.test(ASSISTANT_URL);
+  function assistantLink(repo) {
+    var code = (function () { try { return localStorage.getItem("hk-internal-code") || ""; } catch (e) { return ""; } })();
+    var p = new URLSearchParams();
+    if (code) p.set("code", code);
+    if (repo) p.set("repo", repo);
+    return ASSISTANT_URL + (p.toString() ? "?" + p.toString() : "");
+  }
+  function renderAssistantLinks(repo) {
+    ["askAssistant1span", "askAssistant2", "askAssistant3span"].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.hidden = !assistantReady; }
+    });
+    ["askAssistant1", "askAssistant2", "askAssistant3"].forEach(function (id) {
+      var a = $(id);
+      if (a && assistantReady) { a.href = assistantLink(repo); }
+    });
+  }
+  renderAssistantLinks("");
 
   // Progress: remembered in this browser.
   var step = 1;
@@ -306,6 +330,7 @@
     $("repoName").textContent = repo;
     $("inviteBtn").href = "https://github.com/" + org + "/" + repo + "/invitations";
     $("readyBox").hidden = false; $("notYet").hidden = true;
+    renderAssistantLinks(repo);
   }
   var h = new URLSearchParams(location.hash.slice(1));
   var safe = /^[A-Za-z0-9._-]{1,100}$/;
