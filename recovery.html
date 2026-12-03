@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal Training 2 - start here</title>
+<style>
+  body { margin:0; font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#1b1f24; background:#f4f7fb; }
+  main { max-width:620px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:1.4rem; margin:0 0 18px; }
+  .step { background:#fff; border:1px solid #d8dfe7; border-radius:12px; padding:18px 20px; margin-bottom:14px; display:flex; gap:16px; align-items:flex-start; }
+  .num { flex:none; width:30px; height:30px; border-radius:50%; background:#1f5eff; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.95rem; }
+  .step p { margin:0 0 8px; }
+  .step p:last-child { margin-bottom:0; }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; background:#e8ecf3; padding:2px 6px; border-radius:4px; font-size:.85em; word-break:break-all; }
+  a.linkbox { display:block; font-family:ui-monospace,Menlo,Consolas,monospace; background:#eef3ff; border:2px solid #1f5eff; border-radius:10px; padding:10px 14px; margin:8px 0; word-break:break-all; color:#1f5eff; text-decoration:none; font-size:.88rem; }
+  .promptbox { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:#eef3ff; border:2px solid #1f5eff; border-radius:10px; padding:10px 14px; margin:8px 0; }
+  .promptbox code { flex:1 1 220px; background:none; padding:0; font-size:.92rem; word-break:break-word; }
+  .btn { background:#1f5eff; color:#fff; border:0; border-radius:8px; padding:8px 16px; font-size:.9rem; font-weight:600; cursor:pointer; flex:none; }
+  .dl { display:inline-block; background:#fff; border:1px solid #1f5eff; color:#1f5eff; border-radius:8px; padding:8px 14px; font-size:.88rem; text-decoration:none; margin:4px 8px 4px 0; }
+  .muted { color:#586272; font-size:.88rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Internal Training 2 - start here</h1>
+
+  <div class="step">
+    <div class="num">1</div>
+    <div>
+      <p><strong>Open your codespace.</strong></p>
+      <a class="linkbox" href="https://github.com/codespaces" target="_blank">github.com/codespaces</a>
+      <p class="muted">Click your codespace in the list to open it. Wait for Claude's box to appear at the bottom.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <div>
+      <p><strong>Click Copy below, paste it into Claude's box, press Enter.</strong></p>
+      <div class="promptbox">
+        <code id="prompt">Check git status, commit anything unsaved first, then run git pull --no-rebase --no-edit -X theirs origin main to get my latest files - if you hit a rename/delete conflict, resolve it by keeping the remote version (the correct updated state), then tell me to restart you. If anything else goes wrong, stop and show me the exact error instead of trying to fix it yourself.</code>
+        <button class="btn" type="button" id="copyPrompt">Copy</button>
+      </div>
+      <p class="muted">Do whatever Claude asks next, then come back here.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <div>
+      <p><strong>Stuck, or want to check something? Ask the Assistant.</strong></p>
+      <a class="linkbox" href="https://hackathon-assistant.damp-resonance-c345.workers.dev/?code=it2d89b6d" target="_blank">hackathon-assistant.damp-resonance-c345.workers.dev</a>
+      <p class="muted">Type your project code when asked - find it in the line under Claude's box.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">4</div>
+    <div>
+      <p><strong>Landing page resources.</strong> Already in your <code>brief/</code> folder - download only if you need a separate copy.</p>
+      <a class="dl" href="https://raw.githubusercontent.com/aishifttraining/hackathon-starter/main/brief/landing-page-content.pdf" target="_blank">landing-page-content.pdf</a>
+      <a class="dl" href="https://raw.githubusercontent.com/aishifttraining/hackathon-starter/main/brief/landing-page-sample.jpg" target="_blank">landing-page-sample.jpg</a>
+    </div>
+  </div>
+</main>
+<script>
+  function fallbackCopy(text) {
+    var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.top = "0"; t.style.opacity = "0";
+    document.body.appendChild(t); t.focus(); t.select(); try { t.setSelectionRange(0, 99999); } catch (e) {}
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); return ok;
+  }
+  document.getElementById("copyPrompt").addEventListener("click", function () {
+    var b = this, text = document.getElementById("prompt").textContent.trim();
+    function done(ok) { b.textContent = ok ? "Copied" : "Copy did not work"; setTimeout(function () { b.textContent = "Copy"; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); }); }
+    else { done(fallbackCopy(text)); }
+  });
+</script>
+</body>
+</html>
